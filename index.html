@@ -1,0 +1,79 @@
+// ...existing code...
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Webpage</title>
+  <style>
+    :root{
+      --bg:#f7f9fc; --card:#fff; --text:#0f1724; --accent:#0ea5a4;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --card:#09121a; --text:#e6eef6; --accent:#34d399;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{background:linear-gradient(180deg,var(--bg),#fff);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.08);max-width:720px;width:100%;padding:28px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    h1{font-size:1.25rem;margin:0}
+    p.lead{margin:8px 0 18px;color:rgba(15,23,36,0.8)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    button, a.button{background:var(--accent);border:0;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer}
+    .meta{margin-top:18px;color:rgba(15,23,36,0.6);font-size:0.9rem}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type="text"]{padding:8px;border-radius:8px;border:1px solid #dbe7ee;flex:1}
+    footer{margin-top:18px;font-size:0.85rem;color:rgba(15,23,36,0.5)}
+    @media (max-width:520px){.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <div>
+        <h1>Simple Webpage</h1>
+        <div class="meta">A minimal starter page with a dark mode toggle.</div>
+      </div>
+      <div class="controls">
+        <button id="toggle">Toggle theme</button>
+      </div>
+    </header>
+
+    <p class="lead">Welcome — use this template as a base. Try the input and actions below.</p>
+
+    <div class="row" style="margin-bottom:12px">
+      <input id="name" type="text" placeholder="Your name" />
+      <button id="greet">Greet</button>
+      <a class="button" href="https://example.com" target="_blank" rel="noopener">Learn more</a>
+    </div>
+
+    <div id="output" aria-live="polite"></div>
+
+    <footer>
+      <small>Built with a tiny HTML/CSS/JS template.</small>
+    </footer>
+  </main>
+
+  <script>
+    // small interactivity
+    const btn = document.getElementById('toggle');
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // restore theme
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    // greet action
+    document.getElementById('greet').addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim() || 'friend';
+      document.getElementById('output').textContent = `Hello, ${name}!`;
+    });
+  </script>
+</body>
+</html>
+// ...existing code...
